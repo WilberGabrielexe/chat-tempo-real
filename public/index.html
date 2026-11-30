@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NET-CHAT // WebSocket Real-Time Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background estilo React Bits (Grid + Radial Glow) -->
+    <div class="cyber-grid"></div>
+    <div class="ambient-glow"></div>
+
+    <!-- Tela inicial (Spotlight Card + Shiny Text) -->
+    <div id="login-screen" class="card spotlight-card login-card">
+        <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-path">ws://localhost:3000/auth</span>
+        </div>
+
+        <div class="login-body">
+            <div class="badge-tech">PROTOCOLO WS // v1.0</div>
+            <h1 class="shiny-text">NET-CHAT TERMINAL</h1>
+            <p class="subtitle">Identifique seu operador para estabelecer sessão WebSocket.</p>
+
+            <form id="login-form">
+                <div class="input-wrapper">
+                    <span class="prompt-prefix">>_</span>
+                    <input type="text" id="username-input" placeholder="alias_do_operador" maxlength="25" required
+                        autocomplete="off">
+                </div>
+                <button type="submit" class="btn-cyber">
+                    <span>INICIAR SESSÃO</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tela principal do chat -->
+    <div id="chat-screen" class="card spotlight-card chat-card hidden">
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="terminal-dots compact">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div>
+                    <h2 class="shiny-text">NET-CHAT // SALA_01</h2>
+                    <span id="current-user-label" class="user-badge"></span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <span class="protocol-tag">JSON-PERSIST</span>
+                <span id="connection-status" class="status offline">
+                    <span class="pulse-dot"></span>
+                    <span id="status-text">OFFLINE</span>
+                </span>
+            </div>
+        </header>
+
+        <main id="messages-container" class="messages-container"></main>
+
+        <form id="message-form" class="message-form">
+            <span class="prompt-prefix">>_</span>
+            <input type="text" id="message-input" placeholder="Transmitir pacote de mensagem..." required
+                autocomplete="off">
+            <button type="submit" class="btn-cyber">ENVIAR</button>
+        </form>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+
+</html>
